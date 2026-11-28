@@ -259,6 +259,7 @@ img { display: block; max-width: 100%; }
 }
 .lightbox.open { display: grid; }
 .lightbox img { max-width: 100%; max-height: 96vh; background: #fff; }
+.lightbox.vec img { height: auto; }   /* drawings: width set by the script so the whole drawing fits */
 .lightbox button {
   position: absolute; top: 14px; right: 18px;
   background: none; border: 0; color: #fff; font: inherit; font-size: 15px; cursor: pointer;

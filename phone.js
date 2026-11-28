@@ -263,9 +263,10 @@
 
   // pictures inside the copies can still be tapped to enlarge (copies don't keep click handlers)
   document.addEventListener('click', e => {
+    if (window.openLb) return;   // the page's own listener already opens every picture
     const z = e.target.closest('.half .zoom, .half .slide'); if (!z || typeof lb === 'undefined') return;
     const i = z.querySelector('img'); if (!i) return;
-    lbImg.src = i.src; lbImg.alt = i.alt; lb.classList.add('open');
+    if (window.openLb) openLb(i.src, i.alt); else { lbImg.src = i.src; lbImg.alt = i.alt; lb.classList.add('open'); }
   });
 })();
 
