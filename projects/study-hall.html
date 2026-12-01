@@ -24,8 +24,8 @@ matchMedia('(orientation: landscape)').addEventListener('change',()=>{const n=pi
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../style.css?v=1796168331">
-<!--fresh--><script>(()=>{const B="1796168331";const N=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(N&&N.type==="back_forward")return;fetch("../version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(!j.v||j.v===B)return;const u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u)}).catch(()=>{})})()</script><!--/fresh-->
+<link rel="stylesheet" href="../style.css?v=1796169085">
+<!--fresh--><script>(()=>{const B="1796169085";const N=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(N&&N.type==="back_forward")return;fetch("../version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(!j.v||j.v===B)return;const u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u)}).catch(()=>{})})()</script><!--/fresh-->
 </head>
 <body class="project">
 
@@ -44,23 +44,23 @@ matchMedia('(orientation: landscape)').addEventListener('change',()=>{const n=pi
   </filter>
 </svg>
 <header class="topbar" id="top">
-  <a class="home-link" href="../index.html?v=1796168331" aria-label="Ella Grace Park, home"><img class="home-name" src="../assets/name.svg?v=1796168331" alt="" width="570" height="99"></a>
+  <a class="home-link" href="../index.html?v=1796169085" aria-label="Ella Grace Park, home"><img class="home-name" src="../assets/name.svg?v=1796169085" alt="" width="570" height="99"></a>
   <nav>
-    <a href="sinfonietta.html?v=1796168331">Sinfonietta</a>
-    <a href="cubit.html?v=1796168331">Cubit</a>
-    <a href="study-hall.html?v=1796168331" aria-current="page">Study Hall</a>
-    <a href="tone-notation.html?v=1796168331">Tone Notation</a>
-    <a href="screenager.html?v=1796168331">Screenager</a>
-    <a href="../about.html?v=1796168331">About</a>
+    <a href="sinfonietta.html?v=1796169085">Sinfonietta</a>
+    <a href="cubit.html?v=1796169085">Cubit</a>
+    <a href="study-hall.html?v=1796169085" aria-current="page">Study Hall</a>
+    <a href="tone-notation.html?v=1796169085">Tone Notation</a>
+    <a href="screenager.html?v=1796169085">Screenager</a>
+    <a href="../about.html?v=1796169085">About</a>
   </nav>
 </header>
 
 <main>
-<a class="morph-name" href="../index.html?v=1796168331" aria-hidden="true" tabindex="-1"><img src="../assets/name.svg?v=1796168331" alt=""></a>
+<a class="morph-name" href="../index.html?v=1796169085" aria-hidden="true" tabindex="-1"><img src="../assets/name.svg?v=1796169085" alt=""></a>
 <div class="morph-line" aria-hidden="true"></div>
 <div class="case-layout">
 <nav class="toc" aria-label="Sections">
-  <a class="toc-home" href="../index.html?v=1796168331" aria-label="Ella Grace Park, home" tabindex="-1"><img src="../assets/name.svg?v=1796168331" alt="" width="570" height="99"></a>
+  <a class="toc-home" href="../index.html?v=1796169085" aria-label="Ella Grace Park, home" tabindex="-1"><img src="../assets/name.svg?v=1796169085" alt="" width="570" height="99"></a>
   <ol>
     <li><a href="#part-1">Overview</a></li>
     <li><a href="#part-2">Demo</a></li>
@@ -228,12 +228,68 @@ matchMedia('(orientation: landscape)').addEventListener('change',()=>{const n=pi
     </dl>
   </div>
   <figure class="intro-fig">
-    <button class="zoom" type="button" aria-label="Enlarge image"><img src="../assets/study-hall/intro-flowers.webp?v=1796168331" alt="Study Hall's Candlelit archive room, feeling calm and dark, with eight study videos, over scattered flowers and stars"></button>
+    <button class="zoom sh-play" type="button" aria-label="Enlarge image"><img src="../assets/study-hall/intro-flowers.webp?v=1796169085" alt="Study Hall's Candlelit archive room, feeling calm and dark, with eight study videos, over scattered flowers and stars"><img class="sh-src" data-k="shapes" src="../assets/study-hall/intro-shapes.webp?v=1796169085" alt="" hidden><img class="sh-src" data-k="card" src="../assets/study-hall/intro-card.webp?v=1796169085" alt="" hidden></button>
     <figcaption>Open a study room that matches your mood.</figcaption>
   </figure>
 </section>
 
-  <figure class="video" id="part-2" data-toc="Demo"><video src="../assets/video/studyhall-demo.mp4?v=1796168331" poster="../assets/video/studyhall-demo.jpg?v=1796168331" autoplay muted loop playsinline preload="metadata"></video><figcaption>Study Hall in use: picking a room and saving a video for break mode.</figcaption></figure>
+<!-- Overview picture: the stars and flowers drift gently away from the cursor, like the twinkles in the
+     Study Hall extension. Layers cut from intro-flowers.webp by tools/cut_studyhall_intro.py
+     (one sprite of every shape + the card with its shadow). Without the script the plain picture shows. -->
+<style>
+  [data-project="study-hall"] .sh-play { position: relative; overflow: hidden; }
+  [data-project="study-hall"] .sh-layers { position: absolute; pointer-events: none; opacity: 0; transition: opacity .2s; }
+  [data-project="study-hall"] .sh-play.sh-on .sh-layers { opacity: 1; }
+  [data-project="study-hall"] .sh-play.sh-on > img:first-child { opacity: 0; }
+  [data-project="study-hall"] .sh-shape { position: absolute; background-repeat: no-repeat; transition: translate .9s cubic-bezier(.2,.8,.2,1); }
+  [data-project="study-hall"] .sh-card { position: absolute; display: block; max-width: none; }
+  @media (prefers-reduced-motion: reduce) { [data-project="study-hall"] .sh-shape { transition: none; translate: none !important; } }
+</style>
+<script>
+(() => {
+  const M = {"W":1128,"H":1280,"card":[0,322,1128,642],"sprite":[1024,452],"shapes":[[62,0,58,33,318,395,0],[183,0,116,87,202,302,0],[358,0,92,63,753,302,0],[679,0,67,28,432,395,0],[901,0,85,57,0,395,0],[1069,0,59,57,87,395,0],[470,37,170,138,412,0,0],[866,59,102,100,650,181,0],[52,77,91,93,792,181,0],[262,100,107,105,233,181,0],[1003,104,90,87,320,302,0],[703,143,116,119,0,181,0],[137,196,301,179,0,0,0],[0,211,59,104,448,181,0],[899,236,124,126,760,0,0],[525,261,116,121,886,0,0],[44,290,139,104,509,181,1],[383,333,123,59,847,302,1],[1106,630,22,73,642,302,1],[28,688,28,29,378,395,1],[0,795,36,99,754,181,0],[1106,827,22,29,408,395,1],[314,894,88,38,228,395,1],[549,894,109,91,0,302,1],[824,894,125,92,885,181,1],[314,928,113,109,118,181,0],[924,957,104,105,342,181,0],[537,1001,174,130,584,0,0],[2,1022,64,81,491,302,0],[728,1026,107,179,303,0,0],[967,1090,89,90,111,302,0],[298,1140,83,80,557,302,0],[0,1197,77,83,412,302,0],[383,1208,85,72,666,302,0],[849,1236,78,44,148,395,0],[547,1271,31,9,501,395,0]]};
+  const btn = document.querySelector('[data-project="study-hall"] .sh-play'); if (!btn) return;
+  const full = btn.querySelector('img'), src = k => btn.querySelector(`.sh-src[data-k="${k}"]`).src;
+  const box = document.createElement('span'); box.className = 'sh-layers'; box.setAttribute('aria-hidden', 'true');
+  const pct = (v, of) => (v / of * 100).toFixed(4) + '%';
+  const shapes = M.shapes.map(([x, y, w, h, sx, sy, under]) => {
+    const s = document.createElement('span'); s.className = 'sh-shape';
+    Object.assign(s.style, { left: pct(x, M.W), top: pct(y, M.H), width: pct(w, M.W), height: pct(h, M.H),
+      backgroundImage: `url("${src('shapes')}")`,
+      backgroundSize: `${(M.sprite[0] / w * 100).toFixed(4)}% ${(M.sprite[1] / h * 100).toFixed(4)}%`,
+      backgroundPosition: `${(M.sprite[0] - w ? sx / (M.sprite[0] - w) * 100 : 0).toFixed(4)}% ${(M.sprite[1] - h ? sy / (M.sprite[1] - h) * 100 : 0).toFixed(4)}%` });
+    box.appendChild(s); return under ? null : s;   // shapes tucked under the card stay put
+  }).filter(Boolean);
+  const card = document.createElement('img'); card.className = 'sh-card'; card.alt = ''; card.src = src('card');
+  const [cx, cy, cw, ch] = M.card;
+  // !important: the page's phone rules size every picture in this button to fill it
+  Object.entries({ left: pct(cx, M.W), top: pct(cy, M.H), width: pct(cw, M.W), height: pct(ch, M.H), 'max-height': 'none', 'aspect-ratio': 'auto', 'object-fit': 'fill' }).forEach(([k, v]) => card.style.setProperty(k, v, 'important'));
+  box.appendChild(card); btn.appendChild(box);
+  // lay the layers exactly over the picture as it is drawn (contain or cover, whatever the layout uses)
+  const place = () => {
+    const bw = full.clientWidth, bh = full.clientHeight; if (!bw || !bh) return;
+    const fit = getComputedStyle(full).objectFit, r = M.W / M.H;
+    let w = bw, h = bw / r;
+    if (fit === 'cover' ? h < bh : h > bh) { h = bh; w = bh * r; }
+    Object.assign(box.style, { width: w + 'px', height: h + 'px', left: (full.offsetLeft + (bw - w) / 2) + 'px', top: (full.offsetTop + (bh - h) / 2) + 'px' });
+  };
+  const ready = () => { place(); btn.classList.add('sh-on'); };
+  const sprite = new Image(); sprite.src = src('shapes');
+  Promise.all([sprite.decode(), card.decode()]).then(ready, () => {});
+  addEventListener('resize', place); addEventListener('load', place);
+  // the stars and flowers notice you: they drift gently away from the cursor (Study Hall extension 1.0.96)
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  btn.addEventListener('pointermove', e => {
+    const r = box.getBoundingClientRect(), push = 18 * r.width / 564, reach = r.width * .35;
+    shapes.forEach(s => { const dx = r.left + s.offsetLeft + s.offsetWidth / 2 - e.clientX, dy = r.top + s.offsetTop + s.offsetHeight / 2 - e.clientY;   // resting place, not the moved one
+      const d = Math.hypot(dx, dy) || 1, f = Math.max(0, 1 - d / reach) * push;
+      s.style.translate = (dx / d * f).toFixed(1) + 'px ' + (dy / d * f).toFixed(1) + 'px'; });
+  });
+  btn.addEventListener('pointerleave', () => shapes.forEach(s => { s.style.translate = '0px 0px'; }));
+})();
+</script>
+
+  <figure class="video" id="part-2" data-toc="Demo"><video src="../assets/video/studyhall-demo.mp4?v=1796169085" poster="../assets/video/studyhall-demo.jpg?v=1796169085" autoplay muted loop playsinline preload="metadata"></video><figcaption>Study Hall in use: picking a room and saving a video for break mode.</figcaption></figure>
 
 <!-- 13 Study Hall_overview · table aligned -->
 <section class="sheet" style="--h:668" id="part-3" data-toc="Concept">
@@ -271,7 +327,7 @@ matchMedia('(orientation: landscape)').addEventListener('change',()=>{const n=pi
     <p class="a sh-cap2" style="left:948px;top:205px;width:260px">A new room is generated</p>
     <div class="a rule rule--panel" style="left:676px;top:316px;width:532px"></div>
     <p class="a w" style="left:676px;top:326px;font-size:15px;line-height:1.4">Study Hall opens a room that matches</p>
-    <button class="a zoom sh-yt" type="button" aria-label="Enlarge study room" style="left:676px;top:352px;width:532px;height:280px"><img src="../assets/study-hall/room-quiet-booth.webp?v=1796168331" alt="YouTube with Study Hall open: the room Quiet corner booth, feeling calm and bright, lists six full albums beside the video that is playing" loading="lazy" decoding="async"></button>
+    <button class="a zoom sh-yt" type="button" aria-label="Enlarge study room" style="left:676px;top:352px;width:532px;height:280px"><img src="../assets/study-hall/room-quiet-booth.webp?v=1796169085" alt="YouTube with Study Hall open: the room Quiet corner booth, feeling calm and bright, lists six full albums beside the video that is playing" loading="lazy" decoding="async"></button>
     <svg class="a mh-cursor big" style="left:1142px;top:490px" viewBox="0 0 16 22" aria-hidden="true"><path d="M1.5,1.5 L1.5,17 L5.4,13.4 L8.3,20 L11,18.8 L8.2,12.3 L13.6,12.3 Z"/></svg>
 
     <p class="a v20" style="left:660px;top:656px;width:564px">The goal is to make it easier to start a study session. You pick how you feel, and Study Hall finds a room on YouTube that matches you.</p>
@@ -301,7 +357,7 @@ matchMedia('(orientation: landscape)').addEventListener('change',()=>{const n=pi
     <div class="a mh-box mh-row" style="left:264px;top:484px;width:176px;height:34px"><span class="mh-room">Rooftop in the sun</span><span class="mh-caret">⌄</span></div>
     <div class="a sh-bar" style="left:72px;top:422px;width:368px"><span>Where it sits on YouTube</span></div>
     <div class="a mh-frame" style="left:72px;top:231px;width:368px;height:182px"><div class="yt-bar" aria-hidden="true"><span class="yt-logo"></span><b>YouTube</b><span class="yt-search"></span><span class="yt-create">+ Create</span><span class="yt-av"></span></div></div>
-    <button class="a zoom" type="button" aria-label="Enlarge the Study Hall screenshot" data-full="../assets/study-hall/how-mood-full.webp?v=1796168331" style="left:139.7px;top:255px;width:289.3px;height:139.1px"><img src="../assets/study-hall/how-mood-screen.webp?v=1796168331" alt="Study Hall on YouTube: the room Rooftop in the sun, feeling calm and bright, with the save button and the list of saved rooms open over a grid of videos" loading="lazy" decoding="async"></button>
+    <button class="a zoom" type="button" aria-label="Enlarge the Study Hall screenshot" data-full="../assets/study-hall/how-mood-full.webp?v=1796169085" style="left:139.7px;top:255px;width:289.3px;height:139.1px"><img src="../assets/study-hall/how-mood-screen.webp?v=1796169085" alt="Study Hall on YouTube: the room Rooftop in the sun, feeling calm and bright, with the save button and the list of saved rooms open over a grid of videos" loading="lazy" decoding="async"></button>
     <svg class="a mh-callouts" style="left:72px;top:183.6px;width:368px;height:352.4px" viewBox="0 0 402 385" aria-hidden="true">
       <path d="M21.5,102 H34 V88.5 H80 M34.5,118 H46 V98.1 H80 M47.5,134 H58 V110.8 H80 M60.5,150 H68 M68,129.5 V185.1 M68,129.5 H80 M68,185.1 H80"/>
       <g class="dot"><circle cx="80" cy="88.5" r="2.6"/><circle cx="80" cy="98.1" r="2.6"/><circle cx="80" cy="110.8" r="2.6"/><circle cx="80" cy="129.5" r="2.6"/><circle cx="80" cy="185.1" r="2.6"/></g>
@@ -311,18 +367,18 @@ matchMedia('(orientation: landscape)').addEventListener('change',()=>{const n=pi
     <p class="a mh-label" style="left:264px;top:548px"><span class="mh-n">4</span>List of saved study rooms</p>
     <div class="a mh-box mh-save2" style="left:72px;top:566px;width:176px;height:82px"><p class="mh-dash is-hover">+ Save this room<svg class="mh-cursor" viewBox="0 0 16 22" aria-hidden="true"><path d="M1.5,1.5 L1.5,17 L5.4,13.4 L8.3,20 L11,18.8 L8.2,12.3 L13.6,12.3 Z"/></svg></p><p class="mh-cap">Saved rooms</p><p class="mh-r"><span>Window over the city</span><span class="mh-grey">calm · dark</span></p></div>
     <div class="a mh-box mh-list2" style="left:264px;top:566px;width:176px;height:82px"><p class="mh-cap">Saved rooms</p><p><span>Window over the city</span><span class="mh-grey">calm · dark</span></p><p class="is-hover new"><span>Rooftop in the sun</span><span class="mh-grey">calm · bright</span><svg class="mh-cursor" viewBox="0 0 16 22" aria-hidden="true"><path d="M1.5,1.5 L1.5,17 L5.4,13.4 L8.3,20 L11,18.8 L8.2,12.3 L13.6,12.3 Z"/></svg></p></div>
-    <button class="a zoom sh-yt hw" type="button" aria-label="Enlarge: hovering" style="left:464px;top:231px;width:368px;height:182px"><img src="../assets/study-hall/hover-player2.webp?v=1796168331" alt="A greyed-out YouTube video under the cursor shows a message: keep this one as your reward, with buttons + Save for my break and Watch now" loading="lazy" decoding="async"></button>
+    <button class="a zoom sh-yt hw" type="button" aria-label="Enlarge: hovering" style="left:464px;top:231px;width:368px;height:182px"><img src="../assets/study-hall/hover-player2.webp?v=1796169085" alt="A greyed-out YouTube video under the cursor shows a message: keep this one as your reward, with buttons + Save for my break and Watch now" loading="lazy" decoding="async"></button>
     <svg class="a pv-line" style="left:472.5px;top:231px;width:351px;height:182px" viewBox="0 0 351 182" aria-hidden="true"><path d="M198,116 L245,151"/><circle cx="245" cy="151" r="2.4"/></svg>
     <div class="a pv-card" style="left:476px;top:322px;width:186px;height:72px" aria-hidden="true"><p class="pv-title">Keep this one as your reward</p><span class="pv-x">✕</span><p class="pv-row"><span class="pv-btn">+ Save for my break</span><span class="pv-link">Watch now</span></p></div>
-    <button class="a zoom sh-yt hw" type="button" aria-label="Enlarge: saving" style="left:464px;top:466px;width:368px;height:182px"><img src="../assets/study-hall/save-player2.webp?v=1796168331" alt="After clicking save: saved, it will wait for you on your break" loading="lazy" decoding="async"></button>
+    <button class="a zoom sh-yt hw" type="button" aria-label="Enlarge: saving" style="left:464px;top:466px;width:368px;height:182px"><img src="../assets/study-hall/save-player2.webp?v=1796169085" alt="After clicking save: saved, it will wait for you on your break" loading="lazy" decoding="async"></button>
     <svg class="a pv-line" style="left:472.5px;top:466px;width:351px;height:182px" viewBox="0 0 351 182" aria-hidden="true"><path d="M198,116 L245,151"/><circle cx="245" cy="151" r="2.4"/></svg>
     <div class="a pv-card" style="left:476px;top:557px;width:186px;height:72px" aria-hidden="true"><span class="pv-spark" aria-hidden="true">✦</span><span class="pv-spark s2" aria-hidden="true">✿</span><span class="pv-spark s3" aria-hidden="true">★</span><span class="pv-spark s4" aria-hidden="true">✿</span><span class="pv-spark s5" aria-hidden="true">★</span><span class="pv-spark s6" aria-hidden="true">✦</span><span class="pv-spark s7" aria-hidden="true">✿</span><span class="pv-spark s8" aria-hidden="true">★</span><span class="pv-spark s9" aria-hidden="true">✦</span><span class="pv-spark s10" aria-hidden="true">✿</span><p class="pv-title">Saved. It will wait for you on your break</p><span class="pv-x">✕</span><p class="pv-row"><span class="pv-btn saved">✓ Saved</span><span class="pv-link">Watch now</span></p></div>
-    <button class="a zoom sh-yt hw" type="button" aria-label="Enlarge: break mode" style="left:856px;top:231px;width:368px;height:182px"><img src="../assets/study-hall/break-even.webp?v=1796168331" alt="Break mode: a dark island at the top of the YouTube home page, You did the work, now the fun part, with the videos saved for your break, above the usual feed of videos" loading="lazy" decoding="async"></button>
+    <button class="a zoom sh-yt hw" type="button" aria-label="Enlarge: break mode" style="left:856px;top:231px;width:368px;height:182px"><img src="../assets/study-hall/break-even.webp?v=1796169085" alt="Break mode: a dark island at the top of the YouTube home page, You did the work, now the fun part, with the videos saved for your break, above the usual feed of videos" loading="lazy" decoding="async"></button>
     <svg class="a mh-cursor big" style="left:1033.6px;top:282.1px" viewBox="0 0 16 22" aria-hidden="true"><path d="M1.5,1.5 L1.5,17 L5.4,13.4 L8.3,20 L11,18.8 L8.2,12.3 L13.6,12.3 Z"/></svg>
 
     <p class="a sh-cap" style="left:72px;top:668px;width:368px">Each time a new mood selection is picked (1), a new room is generated (2). Save (3) a room that you want to return to in future focus sessions (4).</p>
     <p class="a sh-cap" style="left:464px;top:668px;width:368px">Videos outside your study playlist are grayed out. Hover to preview one, <span class="w-desk">click</span><span class="w-phone">tap</span>, and you can save it as a reward with a burst of sparkles.</p>
-    <button class="a zoom sh-yt hw" type="button" aria-label="Enlarge: the study room opening" style="left:856px;top:466px;width:368px;height:182px"><img src="../assets/study-hall/return-room.webp?v=1796168331" alt="Back in Study Hall: the room Quiet corner booth, feeling calm and bright, open on YouTube beside the video playing" loading="lazy" decoding="async"></button>
+    <button class="a zoom sh-yt hw" type="button" aria-label="Enlarge: the study room opening" style="left:856px;top:466px;width:368px;height:182px"><img src="../assets/study-hall/return-room.webp?v=1796169085" alt="Back in Study Hall: the room Quiet corner booth, feeling calm and bright, open on YouTube beside the video playing" loading="lazy" decoding="async"></button>
     <p class="a sh-cap" style="left:856px;top:668px;width:368px">Saved videos wait on YouTube for your break. The island stays on screen as a reminder that studying is your choice. <span class="w-desk">Click</span><span class="w-phone">Tap</span> it to return.</p>
   </div>
 </section>
@@ -332,8 +388,8 @@ matchMedia('(orientation: landscape)').addEventListener('change',()=>{const n=pi
 </div>
 
 <nav class="pager">
-  <a href="cubit.html?v=1796168331" aria-label="Previous project: Cubit"><span class="pg"><span class="pg-arrow">←</span> <span class="pg-name">Cubit</span></span></a>
-  <a class="next" href="tone-notation.html?v=1796168331" aria-label="Next project: Tone Notation"><span class="pg"><span class="pg-name">Tone Notation</span> <span class="pg-arrow">→</span></span></a>
+  <a href="cubit.html?v=1796169085" aria-label="Previous project: Cubit"><span class="pg"><span class="pg-arrow">←</span> <span class="pg-name">Cubit</span></span></a>
+  <a class="next" href="tone-notation.html?v=1796169085" aria-label="Next project: Tone Notation"><span class="pg"><span class="pg-name">Tone Notation</span> <span class="pg-arrow">→</span></span></a>
 </nav>
 </main>
 
@@ -380,8 +436,8 @@ matchMedia('(orientation: landscape)').addEventListener('change',()=>{const n=pi
   addEventListener('scroll', barP, { passive: true }); addEventListener('resize', barP); barP();
   if (tocItems.length) { addEventListener('scroll', markToc, { passive: true }); addEventListener('resize', markToc); markToc(); }
 </script>
-<script src="../menu.js?v=1796168331" defer></script>
-<script src="../phone.js?v=1796168331" defer></script>
-<script src="../dividers.js?v=1796168331" defer></script>
+<script src="../menu.js?v=1796169085" defer></script>
+<script src="../phone.js?v=1796169085" defer></script>
+<script src="../dividers.js?v=1796169085" defer></script>
 </body>
 </html>
