@@ -1,5 +1,5 @@
-// Simple thin divider lines between project sections. Each sits 16px under the last visible thing in the
-// section above it (captions that hang below a section count too), so it never floats far below the content.
+// Simple thin divider lines between project sections. Each sits halfway between the last visible thing in the
+// section above it (captions that hang below a section count too) and the next section.
 (() => {
   const sheets = document.querySelector('.sheets'); if (!sheets) return;
   const isPart = el => !/^(STYLE|SCRIPT|TEMPLATE|LINK)$/.test(el.tagName) && !el.classList.contains('divider');
@@ -13,7 +13,8 @@
     pairs.forEach(([d, prev, el]) => {
       let low = prev.getBoundingClientRect().bottom;
       prev.querySelectorAll('*').forEach(e => { const r = e.getBoundingClientRect(); if (r.height && r.width && getComputedStyle(e).visibility !== 'hidden') low = Math.max(low, r.bottom); });
-      const y = Math.min(low - top0 + 16, el.offsetTop - 12);   // never into the next section
+      const next = el.offsetTop, last = low - top0;
+      const y = Math.round(Math.min(Math.max(last + 16, (last + next) / 2), next - 12));   // halfway between, never into the next section
       Object.assign(d.style, { top: y + 'px', left: el.offsetLeft + 'px', width: el.offsetWidth + 'px', right: 'auto' });
     });
   };

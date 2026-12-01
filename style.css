@@ -1004,7 +1004,7 @@ html[style*="--bar-p: 1"] .toc-home { pointer-events: auto; }
 
 /* ---------- DIVIDERS: one hand-drawn line (dividers.js) — draws in, then moves gently ---------- */
 .sheets > * + *::before, .cv-section::before { content: none; display: none; }
-.sheets { --gap: clamp(80px, 9vw, 130px); }
+.sheets { --gap: clamp(48px, 5vw, 72px); }   /* space between sections (was 80-130px, sized for the old hand-drawn dividers) */
 .divider { height: 40px; pointer-events: none; }
 .divider.in-sheets { position: absolute; left: 0; right: 0; top: calc(var(--gap) / -2 - 20px); }
 .about .divider { margin: 8px 0 26px; }
