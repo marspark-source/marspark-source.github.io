@@ -2181,7 +2181,7 @@ html.laid-out .about-intro { opacity: 1; transition: opacity .25s ease; }
   .cvs-edu .cvs-item { font-size: min(14px, 3.95cqi); line-height: 1.55; }
   .cvs-edu .cvs-item p { white-space: nowrap; }
   .cvs-kv br.cvs-m { display: inline; }   /* phone-only breaks: one idea per line (Personal) */
-  /* Personal: "flute, 7 years (orchestral, chamber, jazz)" stays on one line; the text shrinks a touch on narrow phones */
+  /* Personal: "Flute: 7 years (orchestral, chamber, jazz)." stays on one line; the text shrinks a touch on narrow phones */
   .cvs-kv { container-type: inline-size; }
   .cvs-kv dd.cvs-fit { font-size: min(14px, calc((100cqi - 78px) * .0548)); }
   .cvs-kv .cvs-nw { white-space: nowrap; }
