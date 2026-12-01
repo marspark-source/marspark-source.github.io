@@ -156,7 +156,7 @@
     </dl>
   </div>
   <figure class="intro-fig">
-    <button class="zoom sh-play" type="button" aria-label="Enlarge image"><img src="../assets/study-hall/intro-flowers.webp" alt="Study Hall's Candlelit archive room, feeling calm and dark, with eight study videos, over scattered flowers and stars"><img class="sh-src" data-k="shapes" src="../assets/study-hall/intro-shapes.webp" alt="" hidden><img class="sh-src" data-k="card" src="../assets/study-hall/intro-card.webp" alt="" hidden></button>
+    <button class="zoom sh-play" type="button" aria-label="Enlarge image"><img src="../assets/study-hall/intro-flowers.webp" alt="Study Hall's Candlelit archive room, feeling calm and dark, with eight study videos, over scattered flowers and stars"><img class="sh-src" data-k="shapes" src="../assets/study-hall/intro-shapes.webp" alt="" hidden><img class="sh-src" data-k="card" src="../assets/study-hall/intro-card.webp" alt="" hidden><img class="sh-src" data-k="arrow" src="../assets/study-hall/intro-arrow.webp" alt="" hidden></button>
     <figcaption>Open a study room that matches your mood.</figcaption>
   </figure>
 </section>
@@ -171,11 +171,14 @@
   [data-project="study-hall"] .sh-play.sh-on > img:first-child { opacity: 0; }
   [data-project="study-hall"] .sh-shape { position: absolute; background-repeat: no-repeat; transition: translate .9s cubic-bezier(.2,.8,.2,1); }
   [data-project="study-hall"] .sh-card { position: absolute; display: block; max-width: none; }
+  [data-project="study-hall"] .sh-arrow { position: absolute; display: block; max-width: none; will-change: translate; }
+  [data-project="study-hall"] .sh-arrow.sh-home { transition: translate .7s cubic-bezier(.2,.8,.2,1); }
+  @media (hover: hover) and (pointer: fine) { [data-project="study-hall"] .sh-play.sh-on { cursor: none; } }
   @media (prefers-reduced-motion: reduce) { [data-project="study-hall"] .sh-shape { transition: none; translate: none !important; } }
 </style>
 <script>
 (() => {
-  const M = {"W":1128,"H":1280,"card":[0,322,1128,642],"sprite":[1024,452],"shapes":[[62,0,58,33,318,395,0],[183,0,116,87,202,302,0],[358,0,92,63,753,302,0],[679,0,67,28,432,395,0],[901,0,85,57,0,395,0],[1069,0,59,57,87,395,0],[470,37,170,138,412,0,0],[866,59,102,100,650,181,0],[52,77,91,93,792,181,0],[262,100,107,105,233,181,0],[1003,104,90,87,320,302,0],[703,143,116,119,0,181,0],[137,196,301,179,0,0,0],[0,211,59,104,448,181,0],[899,236,124,126,760,0,0],[525,261,116,121,886,0,0],[44,290,139,104,509,181,1],[383,333,123,59,847,302,1],[1106,630,22,73,642,302,1],[28,688,28,29,378,395,1],[0,795,36,99,754,181,0],[1106,827,22,29,408,395,1],[314,894,88,38,228,395,1],[549,894,109,91,0,302,1],[824,894,125,92,885,181,1],[314,928,113,109,118,181,0],[924,957,104,105,342,181,0],[537,1001,174,130,584,0,0],[2,1022,64,81,491,302,0],[728,1026,107,179,303,0,0],[967,1090,89,90,111,302,0],[298,1140,83,80,557,302,0],[0,1197,77,83,412,302,0],[383,1208,85,72,666,302,0],[849,1236,78,44,148,395,0],[547,1271,31,9,501,395,0]]};
+  const M = {"W":1128,"H":1280,"card":[0,322,1128,642],"sprite":[1024,452],"shapes":[[62,0,58,33,318,395,0],[183,0,116,87,202,302,0],[358,0,92,63,753,302,0],[679,0,67,28,432,395,0],[901,0,85,57,0,395,0],[1069,0,59,57,87,395,0],[470,37,170,138,412,0,0],[866,59,102,100,650,181,0],[52,77,91,93,792,181,0],[262,100,107,105,233,181,0],[1003,104,90,87,320,302,0],[703,143,116,119,0,181,0],[137,196,301,179,0,0,0],[0,211,59,104,448,181,0],[899,236,124,126,760,0,0],[525,261,116,121,886,0,0],[44,290,139,104,509,181,1],[383,333,123,59,847,302,1],[1106,630,22,73,642,302,1],[28,688,28,29,378,395,1],[0,795,36,99,754,181,0],[1106,827,22,29,408,395,1],[314,894,88,38,228,395,1],[549,894,109,91,0,302,1],[824,894,125,92,885,181,1],[314,928,113,109,118,181,0],[924,957,104,105,342,181,0],[537,1001,174,130,584,0,0],[2,1022,64,81,491,302,0],[728,1026,107,179,303,0,0],[967,1090,89,90,111,302,0],[298,1140,83,80,557,302,0],[0,1197,77,83,412,302,0],[383,1208,85,72,666,302,0],[849,1236,78,44,148,395,0],[547,1271,31,9,501,395,0]],"arrow":[651,798,53,69],"tip":[657,801]};
   const btn = document.querySelector('[data-project="study-hall"] .sh-play'); if (!btn) return;
   const full = btn.querySelector('img'), src = k => btn.querySelector(`.sh-src[data-k="${k}"]`).src;
   const box = document.createElement('span'); box.className = 'sh-layers'; box.setAttribute('aria-hidden', 'true');
@@ -192,7 +195,12 @@
   const [cx, cy, cw, ch] = M.card;
   // !important: the page's phone rules size every picture in this button to fill it
   Object.entries({ left: pct(cx, M.W), top: pct(cy, M.H), width: pct(cw, M.W), height: pct(ch, M.H), 'max-height': 'none', 'aspect-ratio': 'auto', 'object-fit': 'fill' }).forEach(([k, v]) => card.style.setProperty(k, v, 'important'));
-  box.appendChild(card); btn.appendChild(box);
+  box.appendChild(card);
+  // the arrow drawn in the screenshot, cut out (tools/studyhall_arrow.py): it becomes your cursor over the picture
+  const arrow = document.createElement('img'); arrow.className = 'sh-arrow sh-home'; arrow.alt = ''; arrow.src = src('arrow');
+  const [ax, ay, aw, ah] = M.arrow, [tx, ty] = M.tip;
+  Object.entries({ left: pct(ax, M.W), top: pct(ay, M.H), width: pct(aw, M.W), height: pct(ah, M.H), 'max-height': 'none', 'aspect-ratio': 'auto', 'object-fit': 'fill' }).forEach(([k, v]) => arrow.style.setProperty(k, v, 'important'));
+  box.appendChild(arrow); btn.appendChild(box);
   // lay the layers exactly over the picture as it is drawn (contain or cover, whatever the layout uses)
   const place = () => {
     const bw = full.clientWidth, bh = full.clientHeight; if (!bw || !bh) return;
@@ -203,8 +211,21 @@
   };
   const ready = () => { place(); btn.classList.add('sh-on'); };
   const sprite = new Image(); sprite.src = src('shapes');
-  Promise.all([sprite.decode(), card.decode()]).then(ready, () => {});
+  Promise.all([sprite.decode(), card.decode(), arrow.decode()]).then(ready, () => {});
   addEventListener('resize', place); addEventListener('load', place);
+  // the arrow follows the mouse, always kept whole inside the picture; it glides home when you leave
+  const follow = e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = box.getBoundingClientRect(), b = btn.getBoundingClientRect(), k = r.width / M.W;
+    const L = Math.max(r.left, b.left), T = Math.max(r.top, b.top), R = Math.min(r.right, b.right), B = Math.min(r.bottom, b.bottom);
+    const tipL = (tx - ax) * k, tipT = (ty - ay) * k, w = aw * k, h = ah * k;
+    const x = Math.min(Math.max(e.clientX, L + tipL), R - (w - tipL)), y = Math.min(Math.max(e.clientY, T + tipT), B - (h - tipT));
+    arrow.classList.remove('sh-home');
+    arrow.style.translate = (x - (r.left + tx * k)).toFixed(1) + 'px ' + (y - (r.top + ty * k)).toFixed(1) + 'px';
+  };
+  btn.addEventListener('pointermove', follow);
+  btn.addEventListener('pointerenter', follow);
+  btn.addEventListener('pointerleave', () => { arrow.classList.add('sh-home'); arrow.style.translate = '0px 0px'; });
   // the stars and flowers notice you: they drift gently away from the cursor (Study Hall extension 1.0.96)
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   btn.addEventListener('pointermove', e => {
