@@ -3,6 +3,22 @@
      Each .sheet is one slide: positions are Figma px inside the 1296-wide frame; the sheet is
      cropped to x 72–1224 and scaled to the page width (see .sheet in style.css). -->
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Jost:wght@500;600&display=swap');
+</style>
+<style>
+  /* Concept mood bar (Dec 2 PDF): big words in the extension's font; "bright" switches to "dark" */
+  [data-project="study-hall"] .sh-fw { font-family: "Jost", "Geist", sans-serif; font-size: 25px; font-weight: 500; line-height: 30px; color: #e9e9e9; }
+  [data-project="study-hall"] .sh-chip.sh-big { height: 35px; border-radius: 35px; font-family: "Jost", "Geist", sans-serif; font-size: 24px; font-weight: 600; padding: 0 0 2px; }
+  [data-project="study-hall"] button.sh-toggle { cursor: pointer; font: inherit; font-family: "Jost", "Geist", sans-serif; font-size: 24px; font-weight: 600; transition: background-color .2s, box-shadow .2s; }
+  [data-project="study-hall"] .sh-toggle:hover, [data-project="study-hall"] .sh-toggle:focus-visible { background: #4a4a4f; outline: none; }
+  [data-project="study-hall"] .sh-toggle:focus-visible { box-shadow: 0 0 0 2px #fff; }
+  [data-project="study-hall"] .sh-toggle[aria-pressed="true"] { box-shadow: 0 1.5px 0 #e0645c; }   /* dark room: red line, like the extension */
+  [data-project="study-hall"] .sh-toggle .sh-tip { opacity: 0; transition: opacity .15s; pointer-events: none; font-family: "Geist", sans-serif; left: 50%; right: auto; transform: translateX(-50%); }
+  [data-project="study-hall"] .sh-toggle:hover .sh-tip, [data-project="study-hall"] .sh-toggle:focus-visible .sh-tip { opacity: 1; }
+  [data-project="study-hall"] .sh-room img { transition: opacity .25s; }
+  [data-project="study-hall"] .sh-room.is-dark { background: #111; border-color: #111; }
+  [data-project="study-hall"] .sh-room.is-dark img { height: 100%; object-position: center; border-radius: 9px; }
+
   /* Geist as a variable face (same file the page already loads) so the mockups can use weight 500 */
   @font-face { font-family: "Geist SH"; font-weight: 100 900; font-display: swap;
     src: url(https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFWNOITd.woff2) format("woff2"); }
@@ -253,31 +269,23 @@
     <p class="a v18" style="left:200px;top:242px;width:420px">How can YouTube, a place full of distractions and rabbit holes, be curated for focus?</p>
     <div class="a rule" style="left:72px;top:307px;width:564px"></div>
     <p class="a k16" style="left:72px;top:325px;width:128px">Concept</p>
-    <p class="a v18" style="left:200px;top:323px;width:420px">A Chrome extension for YouTube that helps you find your focus tuned to your mood and energy.</p>
+    <p class="a v18" style="left:200px;top:323px;width:420px">A Chrome extension for YouTube that helps you find your focus, tuned to your mood and energy.</p>
     <div class="a rule" style="left:72px;top:388px;width:564px"></div>
 
-    <!-- right: black panel, same column as the picture above and the caption below -->
-    <div class="a panel" style="left:660px;top:120px;width:564px;height:520px"></div>
-    <p class="a k16 w" style="left:676px;top:138px;font-size:18px">Curating a video playlist by mood</p>
-    <p class="a w" style="left:676px;top:178px;font-size:15px;line-height:1.4">Pick from two moods that define your focus room</p>
-    
-    <div class="a sh-mood" style="left:676px;top:226px;width:260px;height:44px"></div>
-    <p class="a" style="left:698px;top:238px;font-size:14px;line-height:1.4;color:#8a8a8a;font-weight:600">Feeling</p>
-    <span class="a sh-chip xs switched" style="left:758px;top:234px;width:56px">calm</span>
-    <p class="a" style="left:822px;top:238px;font-size:14px;line-height:1.4;color:#8a8a8a;font-weight:600">and</p>
-    <span class="a sh-chip xs hover switched" style="left:854px;top:234px;width:52px">dark<svg class="mh-cursor" viewBox="0 0 16 22" aria-hidden="true"><path d="M1.5,1.5 L1.5,17 L5.4,13.4 L8.3,20 L11,18.8 L8.2,12.3 L13.6,12.3 Z"/></svg><span class="sh-tip"><span class="w-desk">Click</span><span class="w-phone">Tap</span> to switch to bright</span></span>
-    
-    <div class="a sh-mood" style="left:948px;top:226px;width:260px;height:44px"></div>
-    <p class="a" style="left:974px;top:238px;font-size:14px;line-height:1.4;color:#8a8a8a;font-weight:600">Feeling</p>
-    <span class="a sh-chip xs" style="left:1034px;top:234px;width:56px">calm</span>
-    <p class="a" style="left:1098px;top:238px;font-size:14px;line-height:1.4;color:#8a8a8a;font-weight:600">and</p>
-    <span class="a sh-chip xs" style="left:1130px;top:234px;width:60px" aria-label="switched to bright">bright</span>
-    <p class="a sh-cap2" style="left:676px;top:205px;width:260px">Hover to see the opposite feeling</p>
-    <p class="a sh-cap2" style="left:948px;top:205px;width:260px">A new room is generated</p>
-    <div class="a rule rule--panel" style="left:676px;top:316px;width:532px"></div>
-    <p class="a w" style="left:676px;top:326px;font-size:15px;line-height:1.4">Study Hall opens a room that matches</p>
-    <button class="a zoom sh-yt" type="button" aria-label="Enlarge study room" style="left:676px;top:352px;width:532px;height:280px"><img src="../assets/study-hall/room-quiet-booth.webp" alt="YouTube with Study Hall open: the room Quiet corner booth, feeling calm and bright, lists six full albums beside the video that is playing" loading="lazy" decoding="async"></button>
-    <svg class="a mh-cursor big" style="left:1142px;top:490px" viewBox="0 0 16 22" aria-hidden="true"><path d="M1.5,1.5 L1.5,17 L5.4,13.4 L8.3,20 L11,18.8 L8.2,12.3 L13.6,12.3 Z"/></svg>
+    <!-- right: black panel (Dec 2 PDF, page 13). One mood bar; "bright" is a real switch: it flips to "dark"
+         and the room below changes, like the extension's own feeling words. -->
+    <div class="a panel" style="left:660px;top:72px;width:564px;height:564px"></div>
+    <p class="a k16 w" style="left:678px;top:84px;font-size:18px">Curating a video playlist by mood</p>
+    <p class="a w" style="left:678px;top:131px;font-size:15px;line-height:1.4">Pick two moods that define your focus room</p>
+    <div class="a sh-mood" style="left:678px;top:176px;width:528px;height:67px"></div>
+    <p class="a sh-fw" style="left:752px;top:194px">Feeling</p>
+    <span class="a sh-chip sh-big" style="left:848px;top:193px;width:99px">calm</span>
+    <p class="a sh-fw" style="left:963px;top:194px">and</p>
+    <button class="a sh-chip sh-big sh-toggle" type="button" aria-pressed="false" style="left:1021px;top:193px;width:112px"><span class="sh-word">bright</span><span class="sh-tip" aria-hidden="true">click to switch to dark</span></button>
+    <div class="a rule rule--panel" style="left:678px;top:268px;width:528px"></div>
+    <p class="a w sh-opens" style="left:678px;top:292px;font-size:15px;line-height:1.4">Study Hall opens a room that matches</p>
+    <button class="a zoom sh-yt sh-room" type="button" aria-label="Enlarge study room" style="left:678px;top:337px;width:528px;height:281px"><img src="../assets/study-hall/room-quiet-booth.webp" alt="YouTube with Study Hall open: the room Quiet corner booth, feeling calm and bright, lists six full albums beside the video that is playing" loading="lazy" decoding="async"></button>
+    <span class="sh-pre" data-full="../assets/study-hall/intro-room.webp" hidden></span>
 
     <p class="a v20" style="left:660px;top:656px;width:564px">The goal is to make it easier to start a study session. You pick how you feel, and Study Hall finds a room on YouTube that matches you.</p>
   </div>
@@ -333,3 +341,32 @@
 </section>
 
 </div>
+
+<script>
+// Concept: the "bright" word is a switch. It flips to "dark" and the room below changes (Quiet corner booth <-> Candlelit archive).
+// Delegated, so the phone layout's copies work too.
+(() => {
+  const ROOMS = {
+    bright: { src: null, alt: 'YouTube with Study Hall open: the room Quiet corner booth, feeling calm and bright, lists six full albums beside the video that is playing' },
+    dark:   { src: null, alt: "Study Hall's room Candlelit archive, feeling calm and dark, with eight study videos" }
+  };
+  const first = document.querySelector('[data-project="study-hall"] .sh-room img'), pre = document.querySelector('[data-project="study-hall"] .sh-pre');
+  if (!first || !pre) return;
+  ROOMS.bright.src = first.src; ROOMS.dark.src = new URL(pre.dataset.full, location.href).href;
+  const warm = () => { const i = new Image(); i.src = ROOMS.dark.src; };   // ready before the first click
+  addEventListener('load', () => setTimeout(warm, 1500));
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-project="study-hall"] .sh-toggle'); if (!b) return;
+    const dark = b.getAttribute('aria-pressed') !== 'true', mood = dark ? 'dark' : 'bright', other = dark ? 'bright' : 'dark';
+    document.querySelectorAll('[data-project="study-hall"] .sh-toggle').forEach(t => {
+      t.setAttribute('aria-pressed', String(dark));
+      t.querySelector('.sh-word').textContent = mood;
+      t.querySelector('.sh-tip').textContent = 'click to switch to ' + other;
+    });
+    document.querySelectorAll('[data-project="study-hall"] .sh-room').forEach(r => {
+      const img = r.querySelector('img'); img.style.opacity = 0;
+      setTimeout(() => { img.src = ROOMS[mood].src; img.alt = ROOMS[mood].alt; r.classList.toggle('is-dark', dark); img.style.opacity = 1; }, 180);
+    });
+  });
+})();
+</script>
