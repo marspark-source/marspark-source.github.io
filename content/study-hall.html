@@ -11,8 +11,12 @@
   [data-project="study-hall"] .sh-chip.sh-big { height: 35px; border-radius: 35px; font-family: "Jost", "Geist", sans-serif; font-size: 24px; font-weight: 600; padding: 0 0 2px; }
   [data-project="study-hall"] button.sh-toggle { cursor: pointer; font: inherit; font-family: "Jost", "Geist", sans-serif; font-size: 24px; font-weight: 600; transition: background-color .2s, box-shadow .2s; }
   [data-project="study-hall"] .sh-toggle:hover, [data-project="study-hall"] .sh-toggle:focus-visible { background: #4a4a4f; outline: none; }
-  [data-project="study-hall"] .sh-toggle:focus-visible { box-shadow: 0 0 0 2px #fff; }
-  [data-project="study-hall"] .sh-toggle[aria-pressed="true"] { box-shadow: 0 1.5px 0 #e0645c; }   /* dark room: red line, like the extension */
+  [data-project="study-hall"] .sh-chip.sh-toggle:focus-visible { box-shadow: 0 2px 0 var(--tint, #e2ba5d), 0 0 0 2px #fff; }
+  /* both words are underlined in the room's own colour, and switch together (like the extension) */
+  [data-project="study-hall"] .sh-chip.sh-toggle { box-shadow: 0 2px 0 var(--tint, #e2ba5d); transition: background-color .2s, box-shadow .35s; }
+  [data-project="study-hall"] .sh-toggle.flip .sh-word { display: inline-block; animation: shFlip .46s cubic-bezier(.2,.7,.2,1); }
+  @keyframes shFlip { 0% { transform: rotateX(0); opacity: 1 } 49% { transform: rotateX(90deg); opacity: .2 } 51% { transform: rotateX(-90deg); opacity: .2 } 100% { transform: rotateX(0); opacity: 1 } }
+  @media (prefers-reduced-motion: reduce) { [data-project="study-hall"] .sh-toggle.flip .sh-word { animation: none; } }
   [data-project="study-hall"] .sh-toggle .sh-tip { opacity: 0; transition: opacity .15s; pointer-events: none; font-family: "Geist", sans-serif; left: 50%; right: auto; transform: translateX(-50%); }
   [data-project="study-hall"] .sh-toggle:hover .sh-tip, [data-project="study-hall"] .sh-toggle:focus-visible .sh-tip { opacity: 1; }
   [data-project="study-hall"] .sh-room img { transition: opacity .25s; }
@@ -279,13 +283,13 @@
     <p class="a w" style="left:678px;top:131px;font-size:15px;line-height:1.4">Pick two moods that define your focus room</p>
     <div class="a sh-mood" style="left:678px;top:176px;width:528px;height:67px"></div>
     <p class="a sh-fw" style="left:752px;top:194px">Feeling</p>
-    <span class="a sh-chip sh-big" style="left:848px;top:193px;width:99px">calm</span>
+    <button class="a sh-chip sh-big sh-toggle" type="button" data-axis="energy" style="left:848px;top:193px;width:99px"><span class="sh-word">calm</span><span class="sh-tip" aria-hidden="true">click to switch to upbeat</span></button>
     <p class="a sh-fw" style="left:963px;top:194px">and</p>
-    <button class="a sh-chip sh-big sh-toggle" type="button" aria-pressed="false" style="left:1021px;top:193px;width:112px"><span class="sh-word">bright</span><span class="sh-tip" aria-hidden="true">click to switch to dark</span></button>
+    <button class="a sh-chip sh-big sh-toggle" type="button" data-axis="light" style="left:1021px;top:193px;width:112px"><span class="sh-word">bright</span><span class="sh-tip" aria-hidden="true">click to switch to dark</span></button>
     <div class="a rule rule--panel" style="left:678px;top:268px;width:528px"></div>
     <p class="a w sh-opens" style="left:678px;top:292px;font-size:15px;line-height:1.4">Study Hall opens a room that matches</p>
-    <button class="a zoom sh-yt sh-room" type="button" aria-label="Enlarge study room" style="left:678px;top:337px;width:528px;height:281px"><img src="../assets/study-hall/room-quiet-booth.webp" alt="YouTube with Study Hall open: the room Quiet corner booth, feeling calm and bright, lists six full albums beside the video that is playing" loading="lazy" decoding="async"></button>
-    <span class="sh-pre" data-full="../assets/study-hall/intro-room.webp" hidden></span>
+    <button class="a zoom sh-yt sh-room is-dark" type="button" aria-label="Enlarge study room" style="left:678px;top:337px;width:528px;height:281px"><img src="../assets/study-hall/room-calm-bright.webp" alt="Study Hall's room Attic library, feeling calm and bright, with eight study videos" loading="lazy" decoding="async"></button>
+    <span class="sh-pre" data-room="calm-dark" data-full="../assets/study-hall/room-calm-dark.webp" hidden></span><span class="sh-pre" data-room="upbeat-dark" data-full="../assets/study-hall/room-upbeat-dark.webp" hidden></span><span class="sh-pre" data-room="upbeat-bright" data-full="../assets/study-hall/room-upbeat-bright.webp" hidden></span>
 
     <p class="a v20" style="left:660px;top:656px;width:564px">The goal is to make it easier to start a study session. You pick how you feel, and Study Hall finds a room on YouTube that matches you.</p>
   </div>
@@ -343,30 +347,43 @@
 </div>
 
 <script>
-// Concept: the "bright" word is a switch. It flips to "dark" and the room below changes (Quiet corner booth <-> Candlelit archive).
-// Delegated, so the phone layout's copies work too.
+// Concept: "Feeling calm and bright". Both words are switches, like in the extension: click one and it flips to its
+// opposite, both underlines take the new room's colour, and the room below changes. Rooms are the 8-video cards from
+// the raw recording (tools/studyhall_rooms.py). Delegated, so the phone layout's copies work too.
 (() => {
+  const P = '[data-project="study-hall"] ';
   const ROOMS = {
-    bright: { src: null, alt: 'YouTube with Study Hall open: the room Quiet corner booth, feeling calm and bright, lists six full albums beside the video that is playing' },
-    dark:   { src: null, alt: "Study Hall's room Candlelit archive, feeling calm and dark, with eight study videos" }
+    'calm-bright':   { name: 'Attic library',          tint: '#e2ba5d' },
+    'calm-dark':     { name: 'Candlelit archive',      tint: '#db4f75' },
+    'upbeat-bright': { name: 'Sunlit reading room',    tint: '#dd7c89' },
+    'upbeat-dark':   { name: 'Last table in the corner', tint: '#d49d6e' }
   };
-  const first = document.querySelector('[data-project="study-hall"] .sh-room img'), pre = document.querySelector('[data-project="study-hall"] .sh-pre');
-  if (!first || !pre) return;
-  ROOMS.bright.src = first.src; ROOMS.dark.src = new URL(pre.dataset.full, location.href).href;
-  const warm = () => { const i = new Image(); i.src = ROOMS.dark.src; };   // ready before the first click
-  addEventListener('load', () => setTimeout(warm, 1500));
-  document.addEventListener('click', e => {
-    const b = e.target.closest('[data-project="study-hall"] .sh-toggle'); if (!b) return;
-    const dark = b.getAttribute('aria-pressed') !== 'true', mood = dark ? 'dark' : 'bright', other = dark ? 'bright' : 'dark';
-    document.querySelectorAll('[data-project="study-hall"] .sh-toggle').forEach(t => {
-      t.setAttribute('aria-pressed', String(dark));
-      t.querySelector('.sh-word').textContent = mood;
-      t.querySelector('.sh-tip').textContent = 'click to switch to ' + other;
+  const first = document.querySelector(P + '.sh-room img'); if (!first) return;
+  ROOMS['calm-bright'].src = first.src;
+  document.querySelectorAll(P + '.sh-pre[data-room]').forEach(p => { ROOMS[p.dataset.room].src = new URL(p.dataset.full, location.href).href; });
+  addEventListener('load', () => setTimeout(() => Object.values(ROOMS).forEach(r => { const i = new Image(); i.src = r.src; }), 1500));   // ready before the first click
+  const OPP = { calm: 'upbeat', upbeat: 'calm', bright: 'dark', dark: 'bright' };
+  const st = { energy: 'calm', light: 'bright' };
+  const paint = flipped => {
+    const key = st.energy + '-' + st.light, room = ROOMS[key];
+    document.querySelectorAll(P + '.sheet').forEach(sh => sh.style.setProperty('--tint', room.tint));
+    document.querySelectorAll(P + '.sh-toggle').forEach(t => {
+      const w = st[t.dataset.axis];
+      t.style.setProperty('--tint', room.tint);
+      t.setAttribute('aria-label', w + ', click to switch to ' + OPP[w]);
+      t.querySelector('.sh-tip').textContent = 'click to switch to ' + OPP[w];
+      if (t.dataset.axis === flipped) { t.classList.remove('flip'); void t.offsetWidth; t.classList.add('flip'); setTimeout(() => { t.querySelector('.sh-word').textContent = w; }, 230); }
+      else t.querySelector('.sh-word').textContent = w;
     });
-    document.querySelectorAll('[data-project="study-hall"] .sh-room').forEach(r => {
+    document.querySelectorAll(P + '.sh-room').forEach(r => {
       const img = r.querySelector('img'); img.style.opacity = 0;
-      setTimeout(() => { img.src = ROOMS[mood].src; img.alt = ROOMS[mood].alt; r.classList.toggle('is-dark', dark); img.style.opacity = 1; }, 180);
+      setTimeout(() => { img.src = room.src; img.alt = `Study Hall's room ${room.name}, feeling ${st.energy} and ${st.light}, with eight study videos`; img.style.opacity = 1; }, 230);
     });
+  };
+  document.querySelectorAll(P + '.sh-toggle').forEach(t => t.setAttribute('aria-label', st[t.dataset.axis] + ', click to switch to ' + OPP[st[t.dataset.axis]]));
+  document.addEventListener('click', e => {
+    const b = e.target.closest(P + '.sh-toggle'); if (!b) return;
+    st[b.dataset.axis] = OPP[st[b.dataset.axis]]; paint(b.dataset.axis);
   });
 })();
 </script>
