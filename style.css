@@ -1039,6 +1039,9 @@ html[style*="--bar-p: 1"] .toc-home { pointer-events: auto; }
 .proj .preview.on { opacity: 1; }
 .proj .preview video, .proj .preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .proj .preview { background: transparent; }
+/* hover previews that are not square show whole, never cropped (Cubit video, Tone Notation drawings) */
+.proj[data-id="cubit"] .preview video, .proj[data-id="tone-notation"] .preview img { object-fit: contain; background: var(--paper); }
+.proj[data-id="tone-notation"] .preview img { padding: 6%; box-sizing: border-box; }
 /* dividers + bar lines: smooth (no jitter filter), they sway instead */
 .divider.boil svg, .topbar .bar-line, .morph-line { filter: none !important; }
 
